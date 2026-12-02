@@ -1,0 +1,42 @@
+{
+  "title": "Audio Extractor terms and refunds",
+  "description": "Read the terms for extracting audio, subscribing to batch exports and asking about a payment.",
+  "h1": "Terms and refunds",
+  "heroText": "Use Audio Extractor only with recordings you own or have permission to process. Saving an audio file does not give you permission to publish the sound it contains.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "paid-use",
+      "title": "Subscription terms",
+      "body": "Creator renews on the billing schedule selected at checkout. The [plan comparison](/pricing/) lists the batch allowances; batch processing requires a verified subscription."
+    },
+    {
+      "id": "renewal",
+      "title": "Stopping renewal",
+      "body": "To cancel, [contact support](/contact/) before your next renewal. Include the email used for the subscription so the owner can identify it."
+    },
+    {
+      "id": "charges",
+      "title": "Refund requests",
+      "body": "Cancellation concerns future charges. For a payment already made, follow the [refund request instructions](/refund/); these terms do not limit rights you have under applicable law."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Audio Extractor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms and refunds",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

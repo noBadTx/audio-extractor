@@ -1,0 +1,42 @@
+{
+  "title": "Audio Extractor privacy notice",
+  "description": "See what stays on your device during extraction and what information is needed for subscription checks and support.",
+  "h1": "Privacy notice",
+  "heroText": "Your video stays on your device. Audio Extractor reads it locally without uploading it, including when you run a batch.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "subscription",
+      "title": "Subscription checks",
+      "body": "Before a batch starts, the site checks whether your subscription allows it. That check concerns your [Creator plan](/pricing/), not the contents of your recordings."
+    },
+    {
+      "id": "messages",
+      "title": "Messages to the owner",
+      "body": "The site keeps the message and contact details you send through the support form so the owner can respond. Describe the problem without including private recordings or payment card details."
+    },
+    {
+      "id": "requests",
+      "title": "Privacy requests",
+      "body": "To ask about your information or request deletion, [contact support](/contact/) using the address associated with your message or subscription."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Audio Extractor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

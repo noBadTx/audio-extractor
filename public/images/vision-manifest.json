@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T17:37:52.755Z",
+  "assets": {
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#597756",
+        "#7b9977",
+        "#728e6b",
+        "#698866",
+        "#93ae8b"
+      ],
+      "contentDescription": "A green 3D rendering shows a sculpture of spheres, cylinders and angular forms on a central pedestal. Layered geometric panels fill the wall behind it.",
+      "subjectTags": [
+        "abstract",
+        "geometric",
+        "sculpture",
+        "green",
+        "pedestal",
+        "3d"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 96,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:37:52.755Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    },
+    "/images/lesson-recording.jpg": {
+      "path": "/images/lesson-recording.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b9b7b9",
+        "#babdc2",
+        "#a6a6a7",
+        "#c4c6ca",
+        "#d3d7dd"
+      ],
+      "contentDescription": "An instructor holds papers at a desk with an open laptop and a tripod-mounted phone. A whiteboard behind him shows three handwritten equations.",
+      "subjectTags": [
+        "instructor",
+        "recording",
+        "algebra",
+        "whiteboard",
+        "laptop",
+        "tripod"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:37:52.755Z",
+      "sourceEtag": "1d07da1a64ef0d083ad934e788e50ef7"
+    },
+    "/images/listening-edit.jpg": {
+      "path": "/images/listening-edit.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#070709",
+        "#2a1a19",
+        "#434355",
+        "#28282c",
+        "#4e4447"
+      ],
+      "contentDescription": "Close-up of a person looking down through black-framed glasses, with over-ear headphones resting around their neck. The background is out of focus.",
+      "subjectTags": [
+        "headphones",
+        "glasses",
+        "portrait",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:37:52.755Z",
+      "sourceEtag": "fc527a655b0328b50f2eed6e335e8285"
+    },
+    "/images/listening-lesson.jpg": {
+      "path": "/images/listening-lesson.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#2a373b",
+        "#717c82",
+        "#464b46",
+        "#5e686c",
+        "#3e4547"
+      ],
+      "contentDescription": "A commuter wearing over-ear headphones and round glasses sits beside a transit window. She wears a gray coat over a blue sweater and looks down.",
+      "subjectTags": [
+        "commuter",
+        "headphones",
+        "transit",
+        "glasses",
+        "portrait"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:37:52.755Z",
+      "sourceEtag": "5a006d4fd760801cb4dc1a2a961226fc"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T17:37:52.755Z"
+  }
+}

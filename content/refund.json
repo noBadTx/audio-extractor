@@ -1,0 +1,37 @@
+{
+  "title": "Audio Extractor refund requests",
+  "description": "Ask for a Creator payment to be reviewed. Find out which receipt details to include and where to request cancellation instead.",
+  "h1": "Request a refund",
+  "heroText": "If you want the owner to review a Creator charge, send a refund request. To stop your next payment instead, see [how to cancel](/terms/).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "receipt",
+      "title": "Identify the payment",
+      "body": "Include the purchase email, charge date and amount. If you see two charges for the same purchase, list both dates and amounts so the owner can compare them."
+    },
+    {
+      "id": "review",
+      "title": "Request a review",
+      "body": "Use the [support form](/contact/) to explain why you are asking for a refund. Do not send a card number or your source video; the owner needs the transaction details, not your recording."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Audio Extractor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Refund requests",
+        "item": "https://site.example/refund/"
+      }
+    ]
+  }
+}

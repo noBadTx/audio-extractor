@@ -8,22 +8,6 @@
       "label": "Extract audio for free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Subscribe monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator",
-      "provider": "stripe"
-    },
-    {
-      "label": "Subscribe yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator_yearly",
-      "provider": "stripe"
     }
   ],
   "sections": [

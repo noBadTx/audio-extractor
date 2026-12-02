@@ -14,7 +14,8 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-02 · Maker chose build: In the free-first build, remove purchase controls at their rendering source, including data-shipsite-checkout, handlers and alternate purchase links. Check ever — why: The explicit release gate identifies a checkout marker in generated UI, not a pricing or account requirement for free use. The engineers’ evidence of working buttons and real dev-worker downloads warrants checking the sample resolver rather (from run_952d77bc-616)
+- 2026-12-02 · 免费首发时，单片提取无需登录；Creator 仅在价格页标为即将推出，不提供购买入口。 — why: 在登录和支付接通之前，访客能真正完成的是本机提取、试听和同名下载。 (from run_952d77bc-616)
 
 ## Open issues
 _(none yet)_

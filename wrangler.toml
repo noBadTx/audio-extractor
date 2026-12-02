@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6f99a18d-6db-audio-extractor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "audio-extractor-preview"
+database_id = "8ae46588-dadf-4435-bd27-fb62895d2509"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "audio-extractor-production"
+database_id = "b8a62221-708a-4e50-ad9e-595d7b6adbd8"

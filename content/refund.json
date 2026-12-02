@@ -1,37 +1,25 @@
 {
-  "title": "Audio Extractor refund requests",
-  "description": "Ask for a Creator payment to be reviewed. Find out which receipt details to include and where to request cancellation instead.",
-  "h1": "Request a refund",
-  "heroText": "If you want the owner to review a Creator charge, send a refund request. To stop your next payment instead, see [how to cancel](/terms/).",
+  "title": "Refund Policy — Audio Extractor",
+  "description": "Refund Policy for Audio Extractor: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Audio Extractor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "receipt",
-      "title": "Identify the payment",
-      "body": "Include the purchase email, charge date and amount. If you see two charges for the same purchase, list both dates and amounts so the owner can compare them."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "review",
-      "title": "Request a review",
-      "body": "Use the [support form](/contact/) to explain why you are asking for a refund. Do not send a card number or your source video; the owner needs the transaction details, not your recording."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Audio Extractor",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Refund requests",
-        "item": "https://site.example/refund/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-02"
   }
 }

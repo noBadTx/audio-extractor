@@ -1,1 +1,8 @@
-{}
+{
+  "/images/home-hero.png": {
+    "src": "/images/derived/share/home-hero.e08bf08f.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "e08bf08f0efeccba0512b2e35f81f60947763c745810dffeaff977df40f872b2"
+  }
+}

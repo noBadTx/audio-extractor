@@ -16,8 +16,11 @@
 // The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
+const primary = {lessonImage:'A lesson being recorded at a desk',
+ comingSoon:"Coming soon", creator:"Creator", batchTitle:"Export a batch",batchPrice:"Creator: $6 monthly or $60 billed yearly. Single-video exports stay free.",batchCount:"Choose 2–20 videos for a batch.",checkBatch:"Checking your subscription…",batchFinished:"Batch finished. Save the available audio files below.",stopped:"Extraction stopped.",batchUnreadable:"Could not export this track in the chosen format.",creatorNeeded:"Sign in with a Creator subscription to export a batch.",batchAllowance:"Not enough batch files left this month.",batchRetry:"Could not confirm this batch. Your finished downloads are still here.",chooseMany:"Choose videos",comparePlans:"Compare plans",
+ email:'Reply email',message:'Message',send:'Send message',sending:'Sending…',sent:'Your message has been saved for the owner.',sendError:'Your message was not saved. Please try again.', monthly:'Monthly',yearly:'Yearly',yearBill:'Billed $60 yearly. Save 16.7%.',monthBill:'Billed $6 monthly.',perMonth:'/month', singleBenefit:'Save one complete soundtrack.',batchBenefit:'Export a folder without restarting each lesson.',batchLimit:'Up to 20 videos per batch and 200 successful batch exports per month.',policyContact:'Contact the owner',contents:'On this page',freePrice:'$0',monthPrice:'$6',yearPrice:'$5',freeTier:'Free',paidTier:'Creator',lessonAlt:'A teacher recording a lesson at a desk',
+
+  choose:'Choose a video', drop:'or drop your video here', first:'Choose a video first', extract:'Extract audio', replace:'Replace video', preview:'Preview extracted audio', download:'Download audio', next:'Choose another video', format:'Output format', track:'Audio track', audioTracks:'audio tracks', compat:'One local video. M4A keeps compatible AAC only.', cancel:'Cancel extraction', reading:'Reading audio tracks…', encoding:'Saving audio', noTrack:'No audio track found. Choose a recording with sound.', invalid:'This recording could not be read. Try another copy.', aac:'Choose MP3 or WAV for this track.', failed:'Extraction could not finish. Try a smaller recording or a device with more memory.', skip:'Skip to content', signin:'Sign in',menu:'Menu',credit:'Built with ShipSite',questions:'Questions and answers', about:'About',support:'Contact support',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 

@@ -1,3 +1,6 @@
+import {batchAPI} from "./backend/batch.mjs";
+import {authAPI} from "./backend/auth.mjs";
+import {formAPI} from "./backend/forms.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -114,7 +117,10 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const pathname = new URL(request.url).pathname;
+    const response = pathname.startsWith("/api/")
+      ? await batchAPI(request, env) ?? await authAPI(request, env) ?? await formAPI(request, env) ?? Response.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "no-store" } })
+      : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

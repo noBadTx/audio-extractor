@@ -1,0 +1,3 @@
+import type {NativeRouteProps} from './registry';import {SiteHeader,SiteFooter} from '../site/SiteChrome';import {Body,Questions} from './Copy';import {renderCopy} from './renderCopy';import {uiStringsFor} from '../../lib/ui-strings';
+
+export default function RefundPage({config,route,content}:NativeRouteProps){const t=uiStringsFor(config.language);return <><SiteHeader {...{config,route}}/><main id="main" className="inner refund"><h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p><div className="receipt">{content.sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><Body s={s}/></section>)}<a className="pick" href="/contact/">{t.support}</a></div><a className="return" href="/#tool">{t.extract}</a></main><SiteFooter config={config}/></>}

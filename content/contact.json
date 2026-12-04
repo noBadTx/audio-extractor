@@ -1,0 +1,52 @@
+{
+  "title": "Audio Extractor support — Contact the owner",
+  "description": "Report an extraction problem, ask about a payment, or request deletion of a support message. You don't need to send your recording.",
+  "h1": "Contact support",
+  "heroText": "Use the form to write to the owner. Include an email address for a reply after your message has been reviewed. Please leave out recordings, passwords and card details.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "export-help",
+      "title": "Export problems and suggestions",
+      "body": "For a failed export, include your browser, the video extension, your chosen audio format and any error message. For an unexpected result or a missing feature, describe what you heard and what you wanted to deliver instead.",
+      "items": [
+        {
+          "title": "Missing source file",
+          "body": "Support can't recover a recording that is no longer on your device."
+        }
+      ]
+    },
+    {
+      "id": "payment-help",
+      "title": "Billing and refunds",
+      "body": "Include the receipt reference, charge date and what you'd like checked. See the [terms and refund conditions](/terms/) for cancellation and refund details."
+    },
+    {
+      "id": "privacy-help",
+      "title": "Privacy requests",
+      "body": "Identify the message or account your request concerns and say what you'd like removed. The [privacy notice](/privacy/) explains how these records are used."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Audio Extractor",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact support",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 // Run after npm run build. Exercise the real Worker and UI using a disposable local D1.
+import {previewCreatorFixture} from './preview-creator-fixture.mjs';
 import assert from 'node:assert/strict';
 import {spawn, execFileSync} from 'node:child_process';
 import {randomUUID, createHash} from 'node:crypto';
@@ -16,17 +17,24 @@ const file = {name,mimeType,buffer:Buffer.from(base64,'base64')};
 const dir = await mkdtemp(path.join(tmpdir(),'creator-batch-'));
 const cli = 'node_modules/.bin/wrangler';
 const flags = ['--env','preview','--local','--persist-to',dir];
-let browser, server;
+// --preview replays the same acceptance case on the deployed preview Worker.
+const preview = process.argv.includes('--preview');
+let origin, token, fixture, browser, server;
 try {
-  const token = randomUUID(), hash = createHash('sha256').update(token).digest('hex');
-  const expiry = Date.now()+3600000;
-  execFileSync(cli,['d1','migrations','apply','DB',...flags],{stdio:['ignore','pipe','pipe']});
-  execFileSync(cli,['d1','execute','DB',...flags,'--command',
-    `INSERT INTO shipsite_sessions VALUES ('session','${hash}','user','test@example.invalid','${new Date(expiry).toISOString()}'); INSERT INTO subscriptions VALUES ('user','creator',${expiry});`]);
-  const socket = net.createServer(); await new Promise(r=>socket.listen(0,'127.0.0.1',r));
-  const {port} = socket.address(); await new Promise(r=>socket.close(r));
-  const origin = `http://127.0.0.1:${port}`;
-  server = spawn(cli,['dev',...flags,'--ip','127.0.0.1','--port',String(port)],{detached:true,stdio:'ignore'});
+  if (preview) {
+    origin = 'https://shipsite-site-prj-6f99a18d-6db-audio-extractor-preview.herry-xiang-com.workers.dev';
+    fixture = previewCreatorFixture(origin);
+  } else {
+    token = randomUUID(); const hash = createHash('sha256').update(token).digest('hex');
+    const expiry = Date.now()+3600000;
+    execFileSync(cli,['d1','migrations','apply','DB',...flags],{stdio:['ignore','pipe','pipe']});
+    execFileSync(cli,['d1','execute','DB',...flags,'--command',
+      `INSERT INTO shipsite_sessions VALUES ('session','${hash}','user','test@example.invalid','${new Date(expiry).toISOString()}'); INSERT INTO subscriptions VALUES ('user','creator',${expiry});`]);
+    const socket = net.createServer(); await new Promise(r=>socket.listen(0,'127.0.0.1',r));
+    const {port} = socket.address(); await new Promise(r=>socket.close(r));
+    origin = `http://127.0.0.1:${port}`;
+    server = spawn(cli,['dev',...flags,'--ip','127.0.0.1','--port',String(port)],{detached:true,stdio:'ignore'});
+  }
   let response;
   for(let n=0;n<100;n++){try{response=await fetch(origin+'/api/batch/allowance');break}catch{await delay(200)}}
   assert.equal(response?.status,401,'anonymous allowance');
@@ -38,7 +46,8 @@ try {
   await upload(); await page.waitForSelector('[data-tool-id=batch][data-state=error]');
   console.log('Anonymous:',await panel.locator('[role=status]').innerText());
   assert.equal(await panel.locator('[download]').count(),0);
-  await ctx.addCookies([{name:'shipsite_session',value:token,url:origin,httpOnly:true}]);
+  if (fixture) await fixture.install(ctx);
+  else await ctx.addCookies([{name:'shipsite_session',value:token,url:origin,httpOnly:true}]);
   await page.reload(); await upload();
   await page.waitForSelector('[data-tool-id=batch][data-state=success]',{timeout:8000});
   for(const action of sample.actions.filter(a=>a.do==='download')){
@@ -52,6 +61,7 @@ try {
   }
   assert.equal((await (await ctx.request.get(origin+'/api/batch/allowance')).json()).remaining,198);
 } finally {
+  if (fixture) fixture.dispose();
   await browser?.close(); if(server?.pid && server.exitCode===null)process.kill(-server.pid,'SIGTERM');
   await rm(dir,{recursive:true,force:true,maxRetries:3});
 }

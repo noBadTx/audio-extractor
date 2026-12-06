@@ -2,8 +2,16 @@
 import {useState,useRef,useEffect} from 'react';
 import {formatMessage,type UiStrings} from '../../lib/ui-strings';
 
+import ExampleVideos from './ExampleVideos';
 type AudioResult={url:string;name:string};
 type Row={file:File; result?:AudioResult; note?:string};
+
+async function batchApi(path: string, body?: object) {
+  const response = await fetch(`/api/batch/${path}`, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {cache:'no-store'});
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error || 'batch_failed');
+  return data;
+}
 
 function save({url,name}:AudioResult){
   const download=document.createElement('a');
@@ -75,29 +83,39 @@ export default function Batch({t}:{t:UiStrings}){
     const results=rows.map(r=>r.result);
     const pending=rows.flatMap((r,i)=>r.result?[]:[i]);
     if(!pending.length)return;
+    // The reservation contract requires at least two slots, including on resume.
+    const count=Math.max(2,pending.length);
     busy.current=true;
     cancel.current=false;
     S('working');
+    M(t.checkBatch);
     P(0);
     const summary=(text:string)=>formatMessage(text,{completed:results.filter(Boolean).length,total:rows.length});
     const stopped=()=>{M(summary(t.batchStopped));S('ready')};
-    let firstNew:Row['result'];
+    let permit:string|undefined,settled=0;
     try{
+      const reservation=await batchApi('reserve',{count,key:crypto.randomUUID()});
+      if(typeof reservation.permit!=='string')throw Error('batch_failed');
+      permit=reservation.permit;
       for(let j=0;j<pending.length&&!cancel.current;j++){
         const i=pending[j],file=rows[i].file;
         M(t.reading+' '+file.name);
+        let blob:Blob|undefined;
         try{
-          const blob=await convert(file,value=>P(Math.round((j+value/100)*100/pending.length)));
-          if(cancel.current) break;
-          const result={url:URL.createObjectURL(blob),name:names[i]};
-          firstNew??=result;
-          urls.current.push(result.url);
-          results[i]=result;
-          R(old=>old.map((x,k)=>k===i?{...x,result,note:''}:x));
+          blob=await convert(file,value=>P(Math.round((j+value/100)*100/pending.length)));
         }catch(e){
           const reason=(e as Error).message;
           R(old=>old.map((x,k)=>k===i?{...x,note:reason==='aac'?t.aac:reason==='silent'?t.noTrack:reason==='cancel'?t.stopped:t.batchUnreadable}:x));
         }finally{abort.current=()=>{}}
+        if(cancel.current)break;
+        await batchApi('settle',{permit,slot:j+1,outcome:blob?'success':'released'});
+        settled++;
+        if(blob){
+          const result={url:URL.createObjectURL(blob),name:names[i]};
+          urls.current.push(result.url);
+          results[i]=result;
+          R(old=>old.map((x,k)=>k===i?{...x,result,note:''}:x));
+        }
         P(Math.round((j+1)*100/pending.length));
       }
       if(cancel.current){stopped();return}
@@ -106,17 +124,22 @@ export default function Batch({t}:{t:UiStrings}){
       P(100);
       S('success');
       M(summary(successful.length===rows.length?t.batchFinished:t.batchPartial));
-      // Save one audio file automatically. Other results use individual links
-      // so browser permissions for multiple automatic downloads are not needed.
-      if(firstNew)save(firstNew);
-    }finally{busy.current=false}
+    }catch(e){
+      const reason=(e as Error).message;
+      M(reason==='unauthenticated'||reason==='not_entitled'?t.creatorNeeded:reason==='insufficient_allowance'?t.batchAllowance:t.batchRetry);
+      S('error');
+    }finally{
+      if(permit)await Promise.allSettled(Array.from({length:count-settled},(_,i)=>batchApi('settle',{permit,slot:settled+i+1,outcome:'released'})));
+      busy.current=false;
+    }
   }
 
   const complete=state==='success'&&rows.every(r=>r.result);
   const first=rows.find(r=>r.result)?.result;
   return <div className="batch-panel"><h3>{t.batchTitle}</h3><section data-tool-id="batch" data-capability="batch" data-operation="batch" data-state={state}>
-    <p>{t.batchPrice}</p>
+    <p>Verified Creator subscriptions can export 2–20 videos on this device.</p>
     <label className="pick fileLabel">{t.chooseMany}<input className="fileHit" accept="video/*,.mkv,.avi,.mov" ref={input} type="file" multiple data-tool-input="videos" disabled={state==='working'} onClick={e=>{e.currentTarget.value=''}} onChange={e=>choose(Array.from(e.currentTarget.files||[]))}/></label>
+ <ExampleVideos t={t} pair disabled={state==='working'} onLoad={choose}/>
     <label>{t.format}<select data-tool-input="format" disabled={state==='working'} value={format} onChange={e=>change(e.target.value)}>{['mp3','wav','m4a'].map(f=><option value={f} key={f}>{f.toUpperCase()}</option>)}</select></label>
     <p><button className="primary" data-tool-primary data-jtbd-action aria-disabled={!rows.length} onClick={()=>complete&&first?save(first):start()}>{state==='working'?t.cancel:complete&&first?`${t.download} (${format.toUpperCase()})`:rows.length?t.batchTitle:t.chooseMany}</button></p>
     <p role="status">{msg}</p>

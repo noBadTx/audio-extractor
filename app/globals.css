@@ -62,4 +62,6 @@ header .brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
 .arrival.zone{position:relative}
 .arrival .arrival-picker{position:static}
 .arrival .arrival-picker .fileHit{z-index:1}
+.arrival .arrival-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #275d54;border-radius:6px;color:#24584f;background:#fff}
+.arrival:hover .arrival-cta{background:#d6f0e9}
 .arrival:focus-within{outline:3px solid #275d54;outline-offset:4px}

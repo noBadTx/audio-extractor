@@ -21,6 +21,7 @@ _(none yet)_
 - 2026-12-02 · 免费首发时，单片提取无需登录；Creator 仅在价格页标为即将推出，不提供购买入口。 — why: 在登录和支付接通之前，访客能真正完成的是本机提取、试听和同名下载。 (from run_952d77bc-616)
 
 ## Open issues
+- 2026-12-06 · QA keeps finding: real-use-download:batch:wav: with "WAV" chosen, "Export a batch": pressing it saved no file within 120 s, in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_c464325f-38d-infra-qa)
 - 2026-12-05 · QA keeps finding: route-1:jtbd-e2e-failed:extract,batch:batch:sample:verified-creator-pair:acceptance_failed:batch:verified-creator-pair: "[data-tool-id=batch]" data-state="error" — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_112a6f78-3ca)
 - 2026-12-05 · QA keeps finding: real-use-download:extract:mp3: with "MP3" chosen, "Download audio": it could not be pressed: locator.click: Timeout 10000ms exceeded., in Chromium — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_112a6f78-3ca)
 - 2026-12-05 · QA keeps finding: real-use-run:batch: the tool showed its error state 0.6 s after the start with 2 x sintel-trailer-1080p.mp4 (14.6 MB, 52.2 s), in Chromium — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_112a6f78-3ca)

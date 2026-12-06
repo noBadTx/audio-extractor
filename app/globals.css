@@ -57,3 +57,9 @@ header .brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
 .batch-panel,.batch-panel section,.batch-panel section>*{min-width:0;max-width:100%;box-sizing:border-box}.batch-panel section{grid-template-columns:minmax(0,1fr)}.batch-panel input[type=file]{display:block;width:100%;min-width:0}.batch-panel p,.batch-panel label,.batch-panel li{overflow-wrap:anywhere}.batch-panel audio{max-width:100%}@media(max-width:600px){article:has(.batch-panel){display:block}.batch-panel{width:100%;margin-inline:0}}
 .fileLabel{position:relative;display:inline-flex;justify-content:center;align-items:center;min-height:44px;cursor:pointer}.fileLabel .fileHit{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.fileLabel:focus-within{outline:3px solid #275d54;outline-offset:4px}#next-lesson{display:block;max-width:75ch;margin-inline:auto}#next-lesson h2{margin-bottom:1rem}
 .preview-player{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.preview-player input{accent-color:#244f48;min-width:0;min-height:28px;max-width:100%}.preview-player small{font-variant-numeric:tabular-nums}
+
+/* Keep the native picker over the whole drop target, not just its caption. */
+.arrival.zone{position:relative}
+.arrival .arrival-picker{position:static}
+.arrival .arrival-picker .fileHit{z-index:1}
+.arrival:focus-within{outline:3px solid #275d54;outline-offset:4px}

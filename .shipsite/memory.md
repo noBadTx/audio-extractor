@@ -27,5 +27,6 @@ _(none yet)_
 - 2026-12-05 · QA keeps finding: real-use-control:batch:output-formatmp3wavm4a: the tool showed its error state after the change (the page answered 0 s after the change), in Chromium — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_112a6f78-3ca)
 
 ## Lessons
+- 2026-12-06 · Free-first batch extraction must not call account allowance or reservation before decoding; process the local queue without those checks. — why: The old preview returned 401 for anonymous visitors before touching the media; removing that dependency restored the original two-file WAV sample. (from run_911b9386-f7a)
 - 2026-12-05 · 批量导出验收要先建立并确认隔离的 Creator 会话，另测匿名访问确实被拒绝；不能为通过验收放开订阅限制。 — why: 同一预览里，匿名请求返回 401；装载 Creator 测试会话后，同一个短样例下载了两个以原文件命名的有效 WAV。短样例不代表大文件已通过。 (from run_112a6f78-3ca)
 - 2026-12-02 · 提取成功用例必须使用有音轨的视频，并核对下载文件本身。 — why: 默认视频无音轨，只适合验证错误恢复；完成提示不能证明音频可用。 (from run_d561afde-894-design)

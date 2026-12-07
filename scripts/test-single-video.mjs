@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtemp, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {chromium} from 'playwright';
+import {chromium, webkit} from 'playwright';
 
 const origin = new URL(process.argv[2]).origin;
 const ffmpeg = (...args) => execFileSync(process.env.FFMPEG || 'ffmpeg', ['-hide_banner','-loglevel','error','-nostdin',...args]);
@@ -19,7 +19,7 @@ try {
     ...notes.flatMap(hz => ['-f','lavfi','-i',`sine=frequency=${hz}:sample_rate=48000:duration=1`]),
     '-filter_complex','[1:a][2:a][3:a][4:a]concat=n=4:v=0:a=1[a]',
     '-map','0:v','-map','[a]','-c:v','mpeg4','-c:a','pcm_s16le',source);
-  browser = await chromium.launch();
+  browser = await (process.env.BROWSER === 'webkit' ? webkit : chromium).launch();
   const page = await browser.newPage({viewport:{width:1440,height:900}});
   async function checkActions(state) {
     const actions = await page.locator('a,button,input,select,option,summary,[role=button],[role=link]').evaluateAll(nodes => nodes.map(n => [n.innerText,n.value,n.title,n.getAttribute('aria-label'),n.getAttribute('href')].filter(Boolean).join(' ')));
@@ -40,7 +40,9 @@ try {
   await result.getByRole('button',{name:'Pause preview'}).click();
   assert.ok(await result.locator('audio').evaluate(a=>a.paused));
   const waiting = page.waitForEvent('download');
-  await result.getByRole('link',{name:'Download audio'}).click();
+  const save = result.getByRole('button',{name:'Download audio',exact:true});
+  await save.focus();
+  await save.press('Enter');
   const download = await waiting;
   assert.equal(download.suggestedFilename(),'Four notes.mp3');
   const out = join(tmp,download.suggestedFilename());

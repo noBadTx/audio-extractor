@@ -2,10 +2,10 @@
 import {useState,useRef,useEffect} from 'react';
 import {formatMessage,type UiStrings} from '../../lib/ui-strings';
 
-type AudioResult={url:string;name:string};
+type AudioResult={url:string;name:string;blob:Blob};
 type Row={file:File; result?:AudioResult; note?:string};
 
-function save({url,name}:AudioResult){
+function save({url,name}:Pick<AudioResult,'url'|'name'>){
   const download=document.createElement('a');
   download.href=url;
   download.download=name;
@@ -27,16 +27,46 @@ function outputNames(rows:Row[],format:string){
 
 export default function Batch({t}:{t:UiStrings}){
   const [rows,R]=useState<Row[]>([]),[format,F]=useState('mp3'),[state,S]=useState('empty'),[msg,M]=useState(''),[progress,P]=useState(0);
+  const [packaging,setPackaging]=useState(false),[archive,setArchive]=useState<{url:string;name:string}>();
+  const archiveUrl=useRef(''),packagingRef=useRef(false);
   const input=useRef<HTMLInputElement>(null),cancel=useRef(false),abort=useRef<()=>void>(()=>{}),urls=useRef<string[]>([]),busy=useRef(false);
   useEffect(()=>()=>{
     cancel.current=true;
     abort.current();
+    if(archiveUrl.current) URL.revokeObjectURL(archiveUrl.current);
     urls.current.forEach(URL.revokeObjectURL);
   },[]);
 
-  function change(format:string){if(busy.current)return;F(format);choose(rows.map(r=>r.file))}
+  function clearArchive(){
+    if(archiveUrl.current) URL.revokeObjectURL(archiveUrl.current);
+    archiveUrl.current='';
+    setArchive(undefined);
+  }
+
+  async function pack(results:AudioResult[]){
+    packagingRef.current=true;
+    setPackaging(true);
+    try{
+      const {BlobReader,BlobWriter,ZipWriter}=await import('@zip.js/zip.js');
+      const writer=new ZipWriter(new BlobWriter('application/zip'),{level:0,useWebWorkers:false});
+      for(const result of results) await writer.add(result.name,new BlobReader(result.blob));
+      const blob=await writer.close();
+      if(cancel.current)return;
+      const url=URL.createObjectURL(blob);
+      archiveUrl.current=url;
+      setArchive({url,name:`extracted-audio-${format}.zip`});
+    }catch{
+      M(t.batchArchiveFailed);
+    }finally{
+      packagingRef.current=false;
+      setPackaging(false);
+    }
+  }
+
+  function change(format:string){if(busy.current||packagingRef.current)return;F(format);choose(rows.map(r=>r.file))}
   function choose(files:File[]){
-    if(busy.current)return;
+    if(busy.current||packagingRef.current)return;
+    clearArchive();
     urls.current.forEach(URL.revokeObjectURL);
     urls.current=[];
     R(files.map(file=>({file})));
@@ -69,19 +99,20 @@ export default function Batch({t}:{t:UiStrings}){
 
   async function start(){
     if(busy.current){cancel.current=true;abort.current();return}
+    if(packagingRef.current)return;
     if(!rows.length){input.current?.click();return}
     if(rows.length<2||rows.length>20){M(t.batchCount);return}
     const names=outputNames(rows,format);
     const results=rows.map(r=>r.result);
     const pending=rows.flatMap((r,i)=>r.result?[]:[i]);
     if(!pending.length)return;
+    clearArchive();
     busy.current=true;
     cancel.current=false;
     S('working');
     P(0);
     const summary=(text:string)=>formatMessage(text,{completed:results.filter(Boolean).length,total:rows.length});
     const stopped=()=>{M(summary(t.batchStopped));S('ready')};
-    let firstNew:Row['result'];
     try{
       for(let j=0;j<pending.length&&!cancel.current;j++){
         const i=pending[j],file=rows[i].file;
@@ -89,8 +120,7 @@ export default function Batch({t}:{t:UiStrings}){
         try{
           const blob=await convert(file,value=>P(Math.round((j+value/100)*100/pending.length)));
           if(cancel.current) break;
-          const result={url:URL.createObjectURL(blob),name:names[i]};
-          firstNew??=result;
+          const result={url:URL.createObjectURL(blob),name:names[i],blob};
           urls.current.push(result.url);
           results[i]=result;
           R(old=>old.map((x,k)=>k===i?{...x,result,note:''}:x));
@@ -106,20 +136,21 @@ export default function Batch({t}:{t:UiStrings}){
       P(100);
       S('success');
       M(summary(successful.length===rows.length?t.batchFinished:t.batchPartial));
-      // Save one audio file automatically. Other results use individual links
-      // so browser permissions for multiple automatic downloads are not needed.
-      if(firstNew)save(firstNew);
+      if(successful.length>1) await pack(successful);
     }finally{busy.current=false}
   }
 
   const complete=state==='success'&&rows.every(r=>r.result);
-  const first=rows.find(r=>r.result)?.result;
+  const successful=rows.flatMap(r=>r.result?[r.result]:[]);
+  const locked=state==='working'||packaging;
+  function archiveAction(){if(archive)save(archive);else if(!packagingRef.current)void pack(successful)}
   return <div className="batch-panel"><h3>{t.batchTitle}</h3><section data-tool-id="batch" data-capability="batch" data-operation="batch" data-state={state}>
     <p>{t.batchPrice}</p>
-    <label className="pick fileLabel">{t.chooseMany}<input className="fileHit" accept="video/*,.mkv,.avi,.mov" ref={input} type="file" multiple data-tool-input="videos" disabled={state==='working'} onClick={e=>{e.currentTarget.value=''}} onChange={e=>choose(Array.from(e.currentTarget.files||[]))}/></label>
-    <label>{t.format}<select data-tool-input="format" disabled={state==='working'} value={format} onChange={e=>change(e.target.value)}>{['mp3','wav','m4a'].map(f=><option value={f} key={f}>{f.toUpperCase()}</option>)}</select></label>
-    <p><button className="primary" data-tool-primary data-jtbd-action aria-disabled={!rows.length} onClick={()=>complete&&first?save(first):start()}>{state==='working'?t.cancel:complete&&first?`${t.download} (${format.toUpperCase()})`:rows.length?t.batchTitle:t.chooseMany}</button></p>
-    <p role="status">{msg}</p>
+    <label className="pick fileLabel">{t.chooseMany}<input className="fileHit" accept="video/*,.mkv,.avi,.mov" ref={input} type="file" multiple data-tool-input="videos" disabled={locked} onClick={e=>{e.currentTarget.value=''}} onChange={e=>choose(Array.from(e.currentTarget.files||[]))}/></label>
+    <label>{t.format}<select data-tool-input="format" disabled={locked} value={format} onChange={e=>change(e.target.value)}>{['mp3','wav','m4a'].map(f=><option value={f} key={f}>{f.toUpperCase()}</option>)}</select></label>
+    <p><button className="primary" data-tool-primary data-jtbd-action aria-disabled={!rows.length} disabled={packaging} onClick={()=>complete?archiveAction():start()}>{packaging?t.batchPackaging:state==='working'?t.cancel:complete?(archive?t.batchDownloadZip:t.batchPrepareZip):rows.length?t.batchTitle:t.chooseMany}</button></p>
+    <p role="status">{packaging?t.batchPackaging:msg}</p>
+    {!complete&&!locked&&successful.length>1&&<button type="button" className="quiet" onClick={archiveAction}>{archive?t.batchDownloadZip:t.batchPrepareZip}</button>}
     {state==='working'&&<progress max="100" value={progress} aria-label={t.batchProgress}/>}
     <ul data-tool-result>{rows.map((r,i)=><li key={i}>{r.file.name} {r.note}{r.result&&<><audio controls src={r.result.url}/><a download={r.result.name} href={r.result.url}>{r.result.name}</a></>}</li>)}</ul>
   </section></div>

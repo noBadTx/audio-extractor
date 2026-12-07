@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/home-hero.png",
+    "/images/lesson-recording.jpg",
+    "/images/listening-edit.jpg",
+    "/images/listening-lesson.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/start-the-next-video.svg",
+    "/images/entities/apply-audio-settings.svg"
+  ],
+  "missing": []
+}

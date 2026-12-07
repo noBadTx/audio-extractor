@@ -1,0 +1,963 @@
+{
+  "title": "Audio Extractor — Save audio from a local video",
+  "description": "Save a video's audio on your device, preview the selected track and download it with the lesson name.",
+  "brandName": "Audio Extractor",
+  "domain": "audio-extractor.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Audio Extractor — Save audio from a video for free",
+      "description": "Use Audio Extractor to save the sound from a local video for free. Choose the track you want, preview it, and download a separate audio file.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Extract audio",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "57676220506a764023f735c893c633fb42e061deda63415c6e9a02821dd9ddb2",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:19bd92fb511abd0c8c16b9682c160fd955c7c49e26c767e079cd5490ddb3f761",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Audio Extractor pricing for single and batch exports",
+      "description": "Compare free single-video exports with Creator batch processing. See monthly and annual prices, file allowances and billing information.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:06c84138ace0455a22245b8cb0464fcf5c7931f23b58c2ecad9ec9f54e8d9f27",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Audio Extractor",
+      "description": "Find out how Audio Extractor turns a recording into an audio file, what can limit an export and how to reach the owner.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d82f0379a5e2085327d97f597e74613c02237b0659f15bfd397831145c7d9576",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:74b1a9c6ccc342e9fc58482c12aa3c29a3d1845ec24e692c22f30d1adf00d972",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Audio Extractor support — Contact the owner",
+      "description": "Report an extraction problem, ask about a payment, or request deletion of a support message. You don't need to send your recording.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "960ac54f632def16a42a446204f76ebe4a2024334158abedddc22d1767dccb8d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:78affcab659eeb47b160fc74b3d2ed7718d0d683282d7b477197fe2d3161fea0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Audio Extractor privacy notice",
+      "description": "See what stays on your device during extraction and what information is needed for subscription checks and support.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0c682f5db4aefb20897ff1d9b8cb069a18fe80922f00ab7341733f391dd35443",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cc8c56c56922986f06e8ad59f475c8dcc0ad5c7c4f0d66130aeb080cec19c32e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Audio Extractor terms and refunds",
+      "description": "Read the terms for extracting audio, subscribing to batch exports and asking about a payment.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms and refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e590ed05bc838724fd7c77d4d39a17273745eae7aa6ca2731972ccdfe693b5ed",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e76a8cf25bfd19cf46efb82fbe6836c6099b2569d9970ad2a3e74ae6b58bf3dc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Audio Extractor refund requests",
+      "description": "Ask for a Creator payment to be reviewed. Find out which receipt details to include and where to request cancellation instead.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Audio Extractor refund requests",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f310338a56a44b7853388a8da9f33c2065c9ce6fab70e384ee14df5a26fee30d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c5b16bdaeb2b6e7d1e736dcbfa3b4b03eac3ca1efbaeb2336d74fd7e10915938",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Extract audio",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f7f9f8",
+    "surface": "#bde6de",
+    "text": "#162e32",
+    "accent": "#07574d",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.35,
+    "headingWeight": 750,
+    "headingCase": "none",
+    "contentMeasure": 74,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f7f9f8",
+      "surface": "#bde6de",
+      "text": "#162e32",
+      "accent": "#07574d",
+      "secondary": "#075718",
+      "gradient": {
+        "angle": 195,
+        "from": "#dae6e3",
+        "to": "#afc8c5"
+      },
+      "font": "'DM Sans', sans-serif",
+      "headingFont": "Figtree, sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "Source and its exported listening edition occupy one recess."
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1.2
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your lesson keeps its name",
+      "lede": "Take the soundtrack from a recording and save it under the lesson name."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "group",
+              "variant": "one shared lesson surface",
+              "children": [
+                {
+                  "type": "tool",
+                  "capability": "extract"
+                },
+                {
+                  "type": "tool",
+                  "variant": "same picker on multiple selection only",
+                  "capability": "batch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "output-formats",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "output-formats",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "recording-example"
+        },
+        {
+          "type": "prose",
+          "source": "file-limits"
+        },
+        {
+          "type": "prose",
+          "source": "next-lesson"
+        },
+        {
+          "type": "actions",
+          "source": "finish"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "group",
+                "variant": "one shared lesson surface",
+                "children": [
+                  {
+                    "type": "tool",
+                    "capability": "extract"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "same picker on multiple selection only",
+                    "capability": "batch"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "output-formats",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "output-formats",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "recording-example"
+          },
+          {
+            "type": "prose",
+            "source": "file-limits"
+          },
+          {
+            "type": "prose",
+            "source": "next-lesson"
+          },
+          {
+            "type": "actions",
+            "source": "finish"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "actions",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "working message form"
+          },
+          {
+            "type": "prose",
+            "source": "export-help"
+          },
+          {
+            "type": "prose",
+            "source": "payment-help"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "subscription"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "paid-use"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "actions",
+            "source": "charges"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "receipt"
+          },
+          {
+            "type": "actions",
+            "source": "review"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "extract",
+      "title": "Extract audio",
+      "jtbd": "From a local video, extract the selected audio track on device as MP3, WAV or unchanged compatible AAC in M4A, preview it and download the complete audio-only file under the source name.",
+      "inputs": [
+        {
+          "id": "video",
+          "kind": "file",
+          "label": "Choose a video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "A 10–40 minute MP4 screen recording with spoken narration, 50–500 MB"
+          }
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Output format",
+          "options": [
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Extracted audio",
+        "description": "Preview and download the complete selected track under its source name."
+      },
+      "acceptance": [
+        {
+          "id": "listen-and-save",
+          "given": {
+            "format": "wav"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Lesson.wav"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-id=extract]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download audio",
+              "minBytes": 30000,
+              "type": "wav",
+              "minSeconds": 0.5
+            }
+          ],
+          "files": {
+            "video": {
+              "name": "Lesson.webm",
+              "mimeType": "video/webm",
+              "base64": "GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQRChYECGFOAZwEAAAAAAAPzEU2bdLpNu4tTq4QVSalmU6yBbk27i1OrhBZUrmtTrIGTTbuMU6uEH0O2dVOsggEATbuMU6uEHFO7a1OsggPg7K0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmoCrXsYMPQkBEiYREDIKwTYCGQ2hyb21lV0GGQ2hyb21lFlSua+iup9eBAXPFh/3mrnXALjaDgQFV7oEBhoVWX1ZQOOCKsIEQuoEQU8CBAa6914ECc8WHtAuTtzfLcYOBAoaGQV9PUFVTY6KTT3B1c0hlYWQBAgAAgLsAAAAAAOGNtYRHO4AAn4ECYmSBIB9DtnUBAAAAAAAC1OeBAKBA56FAu4EAAACQBQCdASoQABAAAAcIhYWImYSIASQUWA4ADogNUB/gP8B/wH8B/f/kARrAP8B/FWeR0IhwbpD+/6Wh//tBP/tBP/JiGb+Tb/yW3Rw49Enaw170uf/9Uz9UvJOfzcf7pRhiu6ff/+o0SV2HzRf7c3J/eYIf+Z/qMopFxsiO11pvf/i4Yu27Y8K4u8vX/yr/99n/l+Hmd/FkjMP/mJcxID/4X7/nMf85j/z+7X5//+q4hbvku5WUo8B1oaampO6BAaWfEAIAnQEqEAAQAAAHCIWFiJmEiAEkEABgawD+/7qDAKOxggAWgBjgz9e48IgbhIOn96AmL9FH9bWTkwuvdmeJBvG5omiiGW20ukOBBVyz9vkImKOyggBRgBjn/BwehHT2oHSI3LgG1554MOSRwFEDNIJvZAlK4cMt4VB/va3C1kHZiaXLEUqjr4IAjIAY5/wcHoOcQKFod+Oy/BbQIQQge1Yd5sXQ2ZOzS4nq/nDE81EuWZrKG2MKo62CAMmAGOf8HB6EdPavb71CVx6PU/E9Cokam3cmMaN1cxsQWPBDyXVG0928NwmjsoIBBYAY5/msOevqzN3lzQO1Eg6WHhljNGLZC9rofVqD7MnqoE00s8E90exiaB46/a1Po66CAUCAGOf8HB6EdPagdA0E2xPusMy/pC60rcdpq0dn9mq2wvDx0uLs4Z7IeErgo6uCAX6AGOf8HB6EdPavwUS9qRT9WC6wBUTnPmob5w1a3dUR9MeQJfk7ndS0o6eCAbmAGOgBGA/9T9GHD60q+exTrh0wnjPYspv4NSur/9AiYjR5/xOjtoIB9IAY6F8DEFrMNCl5EC7UDXOHLsnErhTnsIf4PDlY+ae+OVTsUjayceqpTV6t/9bEqBkmKKOsggIygBjIUMktCeHNfCIBwzHvw0yL3DvaogfwsKIUp4vswv5uNWBE5gRiPdkcU7trjruMs4EAt4f3gQHxggEA"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Video, filenames and audio stay on this device."
+    },
+    {
+      "id": "batch",
+      "title": "Export a batch",
+      "jtbd": "After subscription verification, process up to 20 local videos sequentially with the chosen audio settings and save a source-named audio file for each successful input.",
+      "inputs": [
+        {
+          "id": "videos",
+          "kind": "file",
+          "label": "Choose videos",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "video",
+            "profile": "A chapter of 2–20 narrated lesson recordings, 50–500 MB each"
+          }
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Output format",
+          "options": [
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Chapter audio files",
+        "description": "Each successful video has its own named audio download."
+      },
+      "acceptance": [
+        {
+          "id": "verified-creator-pair",
+          "given": {
+            "format": "wav"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Lesson.wav"
+            },
+            {
+              "kind": "contains",
+              "value": "Lesson-2.wav"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-id=batch]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "[download='Lesson.wav']",
+              "type": "wav",
+              "minSeconds": 0.5
+            },
+            {
+              "do": "download",
+              "target": "[download='Lesson-2.wav']",
+              "type": "wav",
+              "minSeconds": 0.5
+            }
+          ],
+          "files": {
+            "videos": {
+              "name": "Lesson.webm",
+              "mimeType": "video/webm",
+              "base64": "GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQRChYECGFOAZwEAAAAAAAPzEU2bdLpNu4tTq4QVSalmU6yBbk27i1OrhBZUrmtTrIGTTbuMU6uEH0O2dVOsggEATbuMU6uEHFO7a1OsggPg7K0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmoCrXsYMPQkBEiYREDIKwTYCGQ2hyb21lV0GGQ2hyb21lFlSua+iup9eBAXPFh/3mrnXALjaDgQFV7oEBhoVWX1ZQOOCKsIEQuoEQU8CBAa6914ECc8WHtAuTtzfLcYOBAoaGQV9PUFVTY6KTT3B1c0hlYWQBAgAAgLsAAAAAAOGNtYRHO4AAn4ECYmSBIB9DtnUBAAAAAAAC1OeBAKBA56FAu4EAAACQBQCdASoQABAAAAcIhYWImYSIASQUWA4ADogNUB/gP8B/wH8B/f/kARrAP8B/FWeR0IhwbpD+/6Wh//tBP/tBP/JiGb+Tb/yW3Rw49Enaw170uf/9Uz9UvJOfzcf7pRhiu6ff/+o0SV2HzRf7c3J/eYIf+Z/qMopFxsiO11pvf/i4Yu27Y8K4u8vX/yr/99n/l+Hmd/FkjMP/mJcxID/4X7/nMf85j/z+7X5//+q4hbvku5WUo8B1oaampO6BAaWfEAIAnQEqEAAQAAAHCIWFiJmEiAEkEABgawD+/7qDAKOxggAWgBjgz9e48IgbhIOn96AmL9FH9bWTkwuvdmeJBvG5omiiGW20ukOBBVyz9vkImKOyggBRgBjn/BwehHT2oHSI3LgG1554MOSRwFEDNIJvZAlK4cMt4VB/va3C1kHZiaXLEUqjr4IAjIAY5/wcHoOcQKFod+Oy/BbQIQQge1Yd5sXQ2ZOzS4nq/nDE81EuWZrKG2MKo62CAMmAGOf8HB6EdPavb71CVx6PU/E9Cokam3cmMaN1cxsQWPBDyXVG0928NwmjsoIBBYAY5/msOevqzN3lzQO1Eg6WHhljNGLZC9rofVqD7MnqoE00s8E90exiaB46/a1Po66CAUCAGOf8HB6EdPagdA0E2xPusMy/pC60rcdpq0dn9mq2wvDx0uLs4Z7IeErgo6uCAX6AGOf8HB6EdPavwUS9qRT9WC6wBUTnPmob5w1a3dUR9MeQJfk7ndS0o6eCAbmAGOgBGA/9T9GHD60q+exTrh0wnjPYspv4NSur/9AiYjR5/xOjtoIB9IAY6F8DEFrMNCl5EC7UDXOHLsnErhTnsIf4PDlY+ae+OVTsUjayceqpTV6t/9bEqBkmKKOsggIygBjIUMktCeHNfCIBwzHvw0yL3DvaogfwsKIUp4vswv5uNWBE5gRiPdkcU7trjruMs4EAt4f3gQHxggEA"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only subscription and allowance are checked online. Media and filenames stay on device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From a local video, extract the selected audio track on device as MP3, WAV or unchanged compatible AAC in M4A, preview it and download the complete audio-only file under the source name.",
+      "After subscription verification, process up to 20 local videos sequentially with the chosen audio settings and save a source-named audio file for each successful input."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "044c05efd1b6984c3d19021e510dad197f9ddd59dde300869fdda58e531c32ff",
+  "assetPlan": [
+    {
+      "path": "/images/lesson-recording.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "An instructor recording a lesson",
+      "source": "https://images.pexels.com/photos/6326386/pexels-photo-6326386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-man-looking-at-the-paper-6326386/",
+      "license": "pexels-license",
+      "attribution": "Vanessa Garcia via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "recording-example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/listening-lesson.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "A commuter listening with headphones",
+      "source": "https://images.pexels.com/photos/6686297/pexels-photo-6686297.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-woman-wearing-black-headphones-6686297/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "next-lesson",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/listening-edit.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "An editor monitoring sound at a workstation",
+      "source": "https://images.pexels.com/photos/8100062/pexels-photo-8100062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-woman-wearing-eyeglasses-8100062/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "output-formats",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/home-hero.png",
+      "subject": "hero figure depicting the product's core outcome",
+      "purpose": "",
+      "alt": "illustration of the product's core outcome",
+      "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+      "license": "pexels-license",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/start-the-next-video.svg",
+      "subject": "Start the next video",
+      "purpose": "",
+      "alt": "Start the next video",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "start-the-next-video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apply-audio-settings.svg",
+      "subject": "Apply audio settings",
+      "purpose": "",
+      "alt": "Apply audio settings",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apply-audio-settings",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#f7f9f8;--surface:#bde6de;--text:#162e32;--accent:#07574d}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:18px/1.5 'DM Sans',sans-serif}main,header,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,32px)}h1,h2,h3{font-family:Figtree,sans-serif;text-wrap:balance}p{max-width:74ch;text-wrap:pretty}button,select,input{min-height:48px;border:2px solid #30575a;border-radius:7px}button:hover,select:hover{outline:3px solid #30575a}button:active,select:active{background:#244f48;color:white;transform:translateY(2px)}:focus-visible{outline:3px solid #07574d;outline-offset:4px}button:disabled,[aria-disabled=true]{background:#99c4bb;color:#28493f}[data-state=result-paused] .sound,[data-state=result-playing] .sound{animation:land 180ms ease-out}@keyframes land{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "extract",
+      "batch"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Audio Extractor",
+      "links": [
+        {
+          "label": "Extract audio",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact support",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms and refunds",
+          "href": "/terms/"
+        },
+        {
+          "label": "Request a refund",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Audio Extractor is independently run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "attribution": false
+}

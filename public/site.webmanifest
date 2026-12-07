@@ -1,0 +1,16 @@
+{
+  "name": "Audio Extractor",
+  "short_name": "Audio Extractor",
+  "description": "Save a video's audio on your device, preview the selected track and download it with the lesson name.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f9f8",
+  "theme_color": "#f7f9f8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

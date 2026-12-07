@@ -1,0 +1,123 @@
+{
+  "title": "Audio Extractor — Save audio from a video for free",
+  "description": "Use Audio Extractor to save the sound from a local video for free. Choose the track you want, preview it, and download a separate audio file.",
+  "h1": "Audio Extractor for local videos",
+  "heroText": "Use this free audio extractor to save sound from one local video at a time. Start with an MP4 saved on your device. If the tool can’t read it, check that the original plays with sound and try another local copy. Your video stays on your device, and you can download the result without signing in.",
+  "ctas": [
+    {
+      "label": "Choose a video",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Save audio from a video in three steps",
+      "body": "Use the audio extractor above with one local video at a time.",
+      "items": [
+        {
+          "title": "1. Choose a video",
+          "body": "Select or drop a video from your device."
+        },
+        {
+          "title": "2. Pick a format and extract",
+          "body": "Choose an output format. If your video has several audio tracks, select the one you want to keep, then extract it."
+        },
+        {
+          "title": "3. Preview and download",
+          "body": "Listen for a part you recognize, especially if your video has more than one language. Then select Download audio to save the file for free."
+        }
+      ]
+    },
+    {
+      "id": "output-formats",
+      "title": "Which format fits?",
+      "body": "Start with where the audio will go next. If a course platform asks for a particular format, use that rather than assuming the file that sounds best on your computer will work for your listeners.",
+      "items": [
+        {
+          "title": "M4A for the original sound",
+          "body": "An audio codec is the way sound is encoded inside a file. If the selected track uses compatible AAC, M4A keeps that audio unchanged instead of compressing it again."
+        },
+        {
+          "title": "MP3 for listening",
+          "body": "Choose MP3 for a compact listening copy to send with lesson notes. Converting to MP3 compresses the sound; it won't make a scratchy microphone recording clearer."
+        },
+        {
+          "title": "WAV for editing",
+          "body": "Choose WAV if you're taking the narration into an editor to cut a new introduction. Allow more storage for this working copy than for a compressed listening file."
+        }
+      ]
+    },
+    {
+      "id": "recording-example",
+      "title": "From recording to lesson",
+      "body": "Suppose your screen recording is called Lesson 04 - Fractions.mp4. Here's how to check the audio edition before you give it to a student.",
+      "steps": [
+        {
+          "title": "Match the lesson name",
+          "body": "For an MP3 export, look in your downloads for Lesson 04 - Fractions.mp3. The shared name keeps the slides, recording and listening copy together when you sort your course folder."
+        },
+        {
+          "title": "Check the handoff",
+          "body": "Open the saved file in the player your student will use. Listen for the opening question and the last answer. If a passage depends on a diagram, include that slide with the lesson notes."
+        }
+      ]
+    },
+    {
+      "id": "file-limits",
+      "title": "When extraction stops",
+      "body": "Start with a file on your device, not a link to a video player. Your browser can read the file you choose, as [Mozilla’s file guide](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) explains (2 December 2026).",
+      "items": [
+        {
+          "title": "No audio track",
+          "body": "A video recorded with no audio track has nothing to extract. A silent track is different: the recording contains audio, but you won't hear anything if the microphone was muted."
+        },
+        {
+          "title": "Unreadable recording",
+          "body": "Try playing the original all the way through. An incomplete copy may stop partway; if it plays normally, the format inside it may be one the tool can't read. Renaming the extension won't convert it."
+        },
+        {
+          "title": "Not enough device memory",
+          "body": "Close other tabs or try a device with more available memory. If a short clip works but the full lecture fails, mention both results when you [contact support](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "next-lesson",
+      "title": "Working through several videos?",
+      "body": "The upload tool above processes one video at a time. To save sound from several videos with that tool, finish and download the first result, then choose the next video and repeat."
+    },
+    {
+      "id": "finish",
+      "title": "Check your saved audio",
+      "body": "Open your browser’s download list or your device’s Downloads folder. Look for the name of your original video with the audio extension you selected, such as .mp3 instead of .mp4. Open that file and listen to the beginning and end before you share it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Audio Extractor",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Audio Extractor"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Audio Extractor",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "How do I open the audio after downloading it?",
+      "answer": "On a phone, open the downloaded file from your browser or the Files app. On a computer, double-click it in your Downloads folder. If your usual player doesn’t recognize the format, try another player or export an MP3 listening copy."
+    }
+  ]
+}

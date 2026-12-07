@@ -951,6 +951,7 @@
     }
   ],
   "footerNote": "Audio Extractor is independently run by its owner.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -958,6 +959,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }

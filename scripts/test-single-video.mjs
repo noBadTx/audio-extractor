@@ -40,7 +40,7 @@ try {
   await result.getByRole('button',{name:'Pause preview'}).click();
   assert.ok(await result.locator('audio').evaluate(a=>a.paused));
   const waiting = page.waitForEvent('download');
-  await result.getByRole('link',{name:'Download audio'}).click();
+  await result.getByRole('button',{name:'Download audio',exact:true}).click();
   const download = await waiting;
   assert.equal(download.suggestedFilename(),'Four notes.mp3');
   const out = join(tmp,download.suggestedFilename());

@@ -61,5 +61,14 @@ header .brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
 /* Keep the native picker over the whole drop target, not just its caption. */
 .arrival.zone{position:relative}
 .arrival .arrival-picker{position:static}
-.arrival .arrival-picker .fileHit{z-index:1}
+.arrival .arrival-picker .fileHit{position:absolute;z-index:1;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
 .arrival:focus-within{outline:3px solid #275d54;outline-offset:4px}
+.arrival .pick{display:inline-flex;align-items:center;min-height:44px}
+[data-tool-input="format"],.settings select{appearance:none;border:1px solid #51756e;min-height:44px;padding-inline:14px 42px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27m4 7 6 6 6-6%27 fill=%27none%27 stroke=%27%2324584f%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") right 12px center/18px no-repeat}
+
+/* Home instrument: readable native controls with an explicit dropdown marker. */
+[data-tool-id] select{appearance:none;min-height:44px;padding:8px 42px 8px 12px;border:1px solid #536c65;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%2324584f' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:#173b34;font-weight:650;cursor:pointer}
+[data-tool-id] select:disabled{cursor:default}
+.arrival.zone:hover,.arrival.zone.drag-over{background-color:#e6f4ee;border-color:#24584f}
+main.audio-home article.home-wide{grid-template-columns:minmax(0,1fr);gap:16px}
+main.audio-home article.home-wide .batch-panel{margin-inline:0}

@@ -5,6 +5,8 @@ import {formatMessage,type UiStrings} from '../../lib/ui-strings';
 type AudioResult={url:string;name:string;blob:Blob};
 type Row={file:File; result?:AudioResult; note?:string};
 
+const samplePaths=['/examples/apollo-11-first-steps.mp4','/examples/apollo-11-restored-moonwalk.mp4'];
+
 function outputNames(rows:Row[],format:string){
   const used=new Set<string>();
   return rows.map(({file})=>{
@@ -20,10 +22,14 @@ function outputNames(rows:Row[],format:string){
 export default function Batch({t}:{t:UiStrings}){
   const [rows,R]=useState<Row[]>([]),[format,F]=useState('mp3'),[state,S]=useState('empty'),[msg,M]=useState(''),[progress,P]=useState(0);
   const [packaging,setPackaging]=useState(false),[archive,setArchive]=useState<{url:string;name:string}>();
+  const [loadingSample,setLoadingSample]=useState(false);
+  const sampleLoad=useRef<AbortController|null>(null);
+  const sampleFiles=useRef(new WeakSet<File>());
   const archiveUrl=useRef(''),packagingRef=useRef(false);
   const input=useRef<HTMLInputElement>(null),cancel=useRef(false),abort=useRef<()=>void>(()=>{}),urls=useRef<string[]>([]),busy=useRef(false);
   useEffect(()=>()=>{
     cancel.current=true;
+    sampleLoad.current?.abort();
     abort.current();
     if(archiveUrl.current) URL.revokeObjectURL(archiveUrl.current);
     urls.current.forEach(URL.revokeObjectURL);
@@ -67,6 +73,32 @@ export default function Batch({t}:{t:UiStrings}){
     S(files.length?'ready':'empty');
   }
 
+  async function loadSample(){
+    if(sampleLoad.current||busy.current||packagingRef.current)return;
+    const controller=new AbortController();
+    sampleLoad.current=controller;
+    setLoadingSample(true);
+    M(t.batchSampleLoading);
+    try{
+      const files=await Promise.all(samplePaths.map(async path=>{
+        const response=await fetch(path,{signal:controller.signal});
+        if(!response.ok||!response.headers.get('Content-Type')?.startsWith('video/mp4'))throw Error('sample');
+        const blob=await response.blob();
+        if(!blob.size)throw Error('sample');
+        return new File([blob],path.split('/').pop()!,{type:'video/mp4'});
+      }));
+      if(controller.signal.aborted)return;
+      files.forEach(file=>sampleFiles.current.add(file));
+      if(input.current)input.current.value='';
+      choose(files);
+    }catch{
+      if(!controller.signal.aborted)M(t.batchSampleFailed);
+    }finally{
+      sampleLoad.current=null;
+      if(!controller.signal.aborted)setLoadingSample(false);
+    }
+  }
+
   function convert(file:File,report:(value:number)=>void){
     return new Promise<Blob>((resolve,reject)=>{
       const w=new Worker('/engine/process.js');
@@ -91,7 +123,7 @@ export default function Batch({t}:{t:UiStrings}){
 
   async function start(){
     if(busy.current){cancel.current=true;abort.current();return}
-    if(packagingRef.current)return;
+    if(packagingRef.current||sampleLoad.current)return;
     if(!rows.length){input.current?.click();return}
     if(rows.length<2||rows.length>20){M(t.batchCount);return}
     const names=outputNames(rows,format);
@@ -119,20 +151,24 @@ export default function Batch({t}:{t:UiStrings}){
       openSlots.delete(slot);
     };
     try{
-      M(t.checkBatch);
-      const reservation=await fetch('/api/batch/reserve',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({key:crypto.randomUUID(),count}),
-      });
-      if(!reservation.ok){
-        const {error}=await reservation.json();
-        M(reservation.status===401||error==='not_entitled'?t.creatorNeeded:error==='insufficient_allowance'?t.batchAllowance:t.batchRetry);
-        S('error');
-        return;
+      // The public example can only run with File objects loaded from the fixed site assets.
+      // The visitor picker always creates different objects, even with matching names.
+      if(!rows.every(({file})=>sampleFiles.current.has(file))){
+        M(t.checkBatch);
+        const reservation=await fetch('/api/batch/reserve',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({key:crypto.randomUUID(),count}),
+        });
+        if(!reservation.ok){
+          const {error}=await reservation.json();
+          M(reservation.status===401||error==='not_entitled'?t.creatorNeeded:error==='insufficient_allowance'?t.batchAllowance:t.batchRetry);
+          S('error');
+          return;
+        }
+        ({permit}=await reservation.json());
+        if(!permit)throw Error('reservation');
+        if(count>pending.length)await settle(count,'released');
       }
-      ({permit}=await reservation.json());
-      if(!permit)throw Error('reservation');
-      if(count>pending.length)await settle(count,'released');
       for(let j=0;j<pending.length&&!cancel.current;j++){
         const i=pending[j],file=rows[i].file;
         M(t.reading+' '+file.name);
@@ -171,14 +207,16 @@ export default function Batch({t}:{t:UiStrings}){
 
   const complete=state==='success'&&rows.every(r=>r.result);
   const successful=rows.flatMap(r=>r.result?[r.result]:[]);
-  const locked=state==='working'||packaging;
+  const locked=state==='working'||packaging||loadingSample;
   const retryArchive=()=>{if(!packagingRef.current)void pack(successful)};
   const archiveAction=archive?<a className={complete?'primary':'quiet'} data-batch-archive href={archive.url} download={archive.name}>{t.batchDownloadZip}</a>:null;
   return <div className="batch-panel"><h3>{t.batchTitle}</h3><section data-tool-id="batch" data-capability="batch" data-operation="batch" data-state={state}>
     <p>{t.batchPrice}</p>
     <label className="pick fileLabel">{t.chooseMany}<input className="fileHit" accept="video/*,.mkv,.avi,.mov" ref={input} type="file" multiple data-tool-input="videos" disabled={locked} onClick={e=>{e.currentTarget.value=''}} onChange={e=>choose(Array.from(e.currentTarget.files||[]))}/></label>
     <label className="format-field">{t.format}<span className="select-shell"><select data-tool-input="format" disabled={locked} value={format} onChange={e=>change(e.target.value)}>{['mp3','wav','m4a'].map(f=><option value={f} key={f}>{f.toUpperCase()}</option>)}</select></span></label>
-    <p className="batch-actions">{complete&&archive?archiveAction:<button className="primary" data-tool-primary data-jtbd-action aria-disabled={!rows.length} disabled={packaging} onClick={complete?retryArchive:start}>{packaging?t.batchPackaging:state==='working'?t.cancel:complete?t.batchPrepareZip:rows.length?t.batchTitle:t.chooseMany}</button>}
+    <button type="button" className="quiet" aria-describedby="batch-example-credit" data-shipsite-example data-batch-sample disabled={locked} onClick={()=>void loadSample()}>{t.batchSample}</button>
+    <p id="batch-example-credit" data-shipsite-example-credit>{t.batchSampleCredit} <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv">First steps</a> and <a href="https://commons.wikimedia.org/wiki/File:Partially_Restored_Apollo_11_Video.ogv">Restored moonwalk</a>.</p>
+    <p className="batch-actions">{complete&&archive?archiveAction:<button className="primary" data-tool-primary data-jtbd-action aria-disabled={!rows.length} disabled={packaging||loadingSample} onClick={complete?retryArchive:start}>{packaging?t.batchPackaging:state==='working'?t.cancel:complete?t.batchPrepareZip:rows.length?t.batchTitle:t.chooseMany}</button>}
     {!complete&&!locked&&successful.length>1&&(archiveAction||<button type="button" className="quiet" onClick={retryArchive}>{t.batchPrepareZip}</button>)}</p>
     <p role="status">{packaging?t.batchPackaging:msg}</p>
     {state==='working'&&!packaging&&<progress max="100" value={progress} aria-label={t.batchProgress}/>}

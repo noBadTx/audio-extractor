@@ -1,0 +1,5 @@
+'use client';
+import {usePathname} from 'next/navigation';
+import type {SiteConfig,Route} from '../../lib/site-config';import {uiStringsFor} from '../../lib/ui-strings';
+export function SiteHeader({config,currentPath,route}:{config:SiteConfig;currentPath?: string;route?:Route}){const pathname=usePathname();const activePath=pathname ?? currentPath ?? route?.path;const t=uiStringsFor(config.language);return <><a className="skip" href="#main">{t.skip}</a><header><strong><a className="brand" href="/"><img src={config.brandLogo ?? undefined} alt=""/>{config.brandName}</a></strong><nav>{config.nav.map(x=><a key={x.href} aria-current={activePath?.replace(/\/$/,'')===x.href.replace(/\/$/,'')?'page':undefined} href={x.href}>{x.label}</a>)}</nav></header></>}
+export function SiteFooter({config}:{config:SiteConfig}){return <footer><div className="foot"><b>{config.brandName}</b>{(config.footerGroups ?? []).map(g=><div key={g.title}><strong>{g.title}</strong>{g.links.map(x=><a key={x.href} href={x.href}>{x.label}</a>)}</div>)}<small>{config.footerNote} <a href="https://shipsite.ai">{uiStringsFor(config.language).credit}</a></small></div></footer>}

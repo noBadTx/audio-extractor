@@ -1,0 +1,2 @@
+CREATE TABLE oauth_flow(state TEXT PRIMARY KEY,browser TEXT NOT NULL,nonce TEXT NOT NULL,path TEXT NOT NULL,expires INTEGER NOT NULL);
+CREATE TABLE shipsite_sessions(id TEXT PRIMARY KEY,token_hash TEXT NOT NULL UNIQUE,user_sub TEXT NOT NULL,user_email TEXT NOT NULL,expires_at TEXT NOT NULL);

@@ -1,0 +1,32 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import type {UiStrings} from '../../lib/ui-strings';
+type Track={index:number,codec:string};
+function Preview({url,t}:{url:string,t:UiStrings}) {
+ const ref=useRef<HTMLAudioElement>(null);
+ const [playing,setPlaying]=useState(false), [position,setPosition]=useState(0), [length,setLength]=useState(0), [failed,setFailed]=useState(false);
+ const clock=(n:number)=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
+ return <div className="preview-player"><audio ref={ref} src={url} preload="metadata" onLoadedMetadata={e=>setLength(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)} onTimeUpdate={e=>setPosition(e.currentTarget.currentTime)} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}/><button type="button" className="quiet" onClick={()=>{const audio=ref.current;if(!audio)return;if(audio.paused){setFailed(false);audio.play().catch(()=>setFailed(true))}else audio.pause()}}>{playing?t.pausePreview:t.playPreview}</button><input type="range" aria-label={t.previewPosition} aria-valuetext={clock(position)} min={0} max={length} step="any" value={position} onChange={e=>{if(ref.current){ref.current.currentTime=Number(e.target.value);setPosition(Number(e.target.value))}}}/><small>{clock(position)} / {clock(length)}</small>{failed&&<small role="status">{t.previewFailed}</small>}</div>
+}
+export default function Extractor({t}:{t:UiStrings}){
+ const picker=useRef<HTMLInputElement>(null), worker=useRef<Worker|null>(null),last=useRef(''), pending=useRef(false),settings=useRef({format:'mp3',track:0});
+ const [file,F]=useState<File|null>(null),[tracks,T]=useState<Track[]>([]),[duration,D]=useState(0),[format,S]=useState('mp3'),[track,A]=useState(0),[state,Q]=useState('empty'),[error,E]=useState(''),[value,V]=useState(0),[drag,G]=useState(false),[url,U]=useState('');
+ useEffect(()=>()=>{worker.current?.terminate();URL.revokeObjectURL(last.current)},[]);
+ function clear(){URL.revokeObjectURL(last.current);last.current='';U('')}
+ function run(w:Worker){Q('working');V(0);w.postMessage(settings.current)}
+ function load(f:File){worker.current?.terminate();clear();pending.current=false;F(f);T([]);D(0);A(0);settings.current.track=0;E('');Q('probing');let w:Worker;const fail=(reason:string)=>{Q('error');E(reason==='silent'?t.noTrack:reason==='invalid'?t.invalid:reason==='aac'?t.aac:t.failed)};try{w=new Worker('/engine/process.js');worker.current=w;w.onerror=()=>fail('engine');w.onmessage=({data:d})=>{if(d.type==='ready'){T(d.tracks);D(d.duration);if(settings.current.format==='m4a'&&d.tracks[0].codec!=='aac'){settings.current.format='mp3';S('mp3')}if(pending.current)run(w);else Q('ready')}else if(d.type==='progress')V(d.value);else if(d.type==='error')fail(d.reason);else if(d.type==='done'){let f=settings.current.format;last.current=URL.createObjectURL(new Blob([d.bytes],{type:f==='mp3'?'audio/mpeg':f==='wav'?'audio/wav':'audio/mp4'}));U(last.current);Q('success')}};w.postMessage({file:f})}catch{fail('engine')}}
+ function start(){if(!file||state==='error'){picker.current?.click();return}if(state==='probing'){pending.current=true;return}if(state==='working'){load(file);return}if(worker.current){clear();run(worker.current)}}
+ function download(){
+  if(!url || !file)return;
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name;
+  document.body.append(link);
+  try{link.click()}finally{link.remove()}
+ }
+ function change(f:string,n:number){clear();if(state==='success')Q('ready');if(f==='m4a'&&tracks.length&&tracks[n]?.codec!=='aac')f='mp3';settings.current={format:f,track:n};S(f);A(n)}
+ const name=file?.name.replace(/\.[^.]+$/,'')+'.'+format;
+ return <section data-capability="extract" data-operation="extract" id="tool" data-tool-id="extract" data-state={state} className="card">
+ <div className={(file?'stage':'arrival zone')+(drag?' drag-over':'')} onDragOver={e=>{e.preventDefault();G(true)}} onDragLeave={()=>G(false)} onDrop={e=>{e.preventDefault();G(false);if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])}}>{!file?<><svg viewBox="0 0 80 58" aria-hidden="true"><g fill="none" stroke="#24584f" strokeWidth="3" strokeLinejoin="round"><path d="M8 9h52v33H8z"/><path fill="#d6f0e9" d="M19 22h52v29H19z"/><path d="M25 37h8l3-8 5 16 5-18 5 14 4-4h10"/></g></svg><label className="arrival-picker"><span className="pick">{t.choose}</span><small>{t.drop}</small><input ref={picker} type="file" aria-label={t.choose} data-tool-input="video" accept="video/*,.mkv,.mov,.avi,.m4v,.mts,.ts,.webm" className="fileHit" onChange={e=>{const f=e.target.files?.[0];if(f)load(f);e.target.value=''}}/></label></>:<><h2>{file.name}</h2><p>{(file.size/1e6).toFixed(2)} MB{tracks.length>0&&` / ${Math.floor(duration/60)}:${String(Math.floor(duration%60)).padStart(2,'0')} / ${tracks.length} ${t.audioTracks}`}</p><div className="settings">{tracks.length>1&&<label>{t.track}<select disabled={state==='working'} value={track} onChange={e=>change(format,+e.target.value)}>{tracks.map((r,i)=><option key={r.index} value={i}>{i+1} ({r.codec})</option>)}</select></label>}<label className="quiet fileLabel">{t.replace}<input ref={picker} type="file" aria-label={t.choose} data-tool-input="video" accept="video/*,.mkv,.mov,.avi,.m4v,.mts,.ts,.webm" className="fileHit" onChange={e=>{const f=e.target.files?.[0];if(f)load(f);e.target.value=''}}/></label></div></>}</div>
+ <div className="bar"><label className="format-field">{t.format}<span className="select-shell"><select data-tool-input="format" value={format} disabled={state==='working'} onChange={e=>change(e.target.value,track)}>{['mp3','wav','m4a'].map(x=><option key={x} value={x} disabled={x==='m4a'&&tracks.length>0&&tracks[track]?.codec!=='aac'}>{x.toUpperCase()}</option>)}</select></span></label><button className="primary" data-tool-primary data-jtbd-action aria-disabled={!file} onClick={start}>{state==='working'?t.cancel:!file?t.first:state==='error'?t.replace:t.extract}</button><small>{t.compat}</small></div><div role="status" aria-live="polite">{state==='error'?error:state==='probing'?t.reading:state==='working'?<>{t.encoding} {value}%<progress max="100" value={value}/></>:null}</div>{url&&<div className="result" data-tool-result><h3>{name}</h3><Preview key={url} url={url} t={t}/><button type="button" className="download" onClick={download}>{t.download}</button><button className="quiet" onClick={()=>picker.current?.click()}>{t.next}</button></div>}</section>
+}

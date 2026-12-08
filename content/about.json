@@ -13,6 +13,10 @@
         {
           "title": "When a file won’t export",
           "body": "The browser needs to support the audio codec used in the recording. Even a supported file may be too large for the available device memory."
+        },
+        {
+          "title": "Check your downloaded file",
+          "body": "Open the saved file from your Downloads folder in an audio player. Compare its duration with the track you previewed, then listen near the beginning and end. For a ZIP export, unzip it first and open each audio file separately."
         }
       ]
     },
